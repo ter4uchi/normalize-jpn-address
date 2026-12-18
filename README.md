@@ -25,7 +25,7 @@ Google スプレッドシート用アドオン。[Geolonia normalize-japanese-ad
 
 ## 無料と有料の境界
 
-| | 無料 | ライセンス版（500 円、買い切り） |
+| | 無料 | ライセンス版（980 円、買い切り） |
 |---|---|---|
 | カスタム関数 `NORMALIZE_JPN_ADDRESS`（町丁目まで、レベル 0〜3） | ○ | ○ |
 | メニュー「選択範囲を正規化」 | ○（町丁目まで） | ○（番地・号まで） |
@@ -44,11 +44,11 @@ Google スプレッドシート用アドオン。[Geolonia normalize-japanese-ad
 - 秘密鍵はリポジトリ直下の `.license-secret`（git 管理外）に置き、ビルド時にバンドルへ埋め込みます。無いと開発用の固定鍵になり、`npm run push` は拒否します。作り方は `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))" > .license-secret`。
 - 同じ計算が 3 か所にあります: `src/license.ts`（アドオン）、`scripts/license-core.mjs`（Node。テストと `npm run license:issue`）、`functions/license/thanks.js`（決済完了ページ。Cloudflare Pages Functions）。3 つの一致はテストで確認しています。
 - 登録したキーは UserProperties（購入者のアカウント）にだけ保存します。DocumentProperties には置きません（ファイル経由で共有できてしまうため）。
-- 公開アドオンのスクリプトは利用者に見えませんが、スクリプトを読める人は鍵を取り出してキーを作れます。500 円の商品なので割り切っています。
+- 公開アドオンのスクリプトは利用者に見えませんが、スクリプトを読める人は鍵を取り出してキーを作れます。980 円の商品なので割り切っています。
 
 ### 販売の流れ（Stripe + Cloudflare Pages Functions）
 
-1. Stripe で 500 円の商品と Payment Link を作る。「支払い後の遷移先」を `https://normalize-jpn-address.pizzabunlab.com/license/thanks?session_id={CHECKOUT_SESSION_ID}` にする。
+1. Stripe で 980 円の商品と Payment Link を作る。「支払い後の遷移先」を `https://normalize-jpn-address.pizzabunlab.com/license/thanks?session_id={CHECKOUT_SESSION_ID}` にする。
 2. 決済完了ページは `functions/license/thanks.js`。サイト（`docs/`）と同じ Cloudflare Pages プロジェクトで配信される（下の「サイトの公開」）。秘密は `NJA_LICENSE_SECRET`（`.license-secret` と同じ値）と `STRIPE_SECRET_KEY`（Checkout Session の読み取りだけできる制限付きキー）を `npx wrangler pages secret put` で入れる。
 3. サイドバーの購入リンクは、Payment Link に `?client_reference_id=<sub>` を付けて開く（`njaPurchaseUrl_`）。決済完了ページは Stripe API で支払い済みを確認し、セッションの `client_reference_id` からキーを導出して表示する。同じ URL を開けば同じキーが出るので、控え忘れは領収書メールのリンクで解決する。
 4. `client_reference_id` が無い決済（サイトなどから Payment Link を直接開いた場合）にはキーを出せない。ページはその旨と決済 ID を表示し、問い合わせに誘導する（返金か `license:issue` で手動発行）。サイトの購入導線は「サイドバーから」に統一している。

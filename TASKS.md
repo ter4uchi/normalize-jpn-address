@@ -51,7 +51,7 @@
 
 ### 2. Stripe
 
-- [ ] 500 円の商品と Payment Link を作る
+- [ ] 980 円の商品と Payment Link を作る
 - [ ] Payment Link の「支払い後の遷移先」を `https://normalize-jpn-address.pizzabunlab.com/license/thanks?session_id={CHECKOUT_SESSION_ID}` にする。領収書メールにこの遷移先を含める設定にする（キーの再表示用）
 - [ ] 制限付き API キー（Checkout Sessions: 読み取りのみ）を作る
 - [ ] Pages の秘密を入れる: `npx wrangler pages secret put NJA_LICENSE_SECRET`（`.license-secret` と同じ値）、`npx wrangler pages secret put STRIPE_SECRET_KEY`

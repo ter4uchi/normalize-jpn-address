@@ -5,7 +5,7 @@
  *
  * 流れ:
  *   1. アドオンのサイドバーが、利用者の Google アカウントの sub を client_reference_id に付けて
- *      Stripe の Payment Link（500 円）を開く
+ *      Stripe の Payment Link（980 円）を開く
  *   2. Stripe の Payment Link の「支払い後の遷移先」は
  *      https://normalize-jpn-address.pizzabunlab.com/license/thanks?session_id={CHECKOUT_SESSION_ID}
  *   3. この関数が Stripe API でセッションを確認し（payment_status が paid か）、
