@@ -35,8 +35,9 @@ class BlobMock {
   }
 }
 
-export function createUtilities() {
+export function createUtilities({ sleepLog = [] } = {}) {
   return {
+    _sleepLog: sleepLog,
     DigestAlgorithm: { MD5: 'MD5', SHA_1: 'SHA_1', SHA_256: 'SHA_256' },
     Charset: { UTF_8: 'UTF_8', US_ASCII: 'US_ASCII' },
     newBlob(data, contentType, name) {
@@ -68,7 +69,9 @@ export function createUtilities() {
     computeHmacSha256Signature(value, key) {
       return toSignedBytes(createHmac('sha256', key).update(value, 'utf8').digest())
     },
-    sleep() {},
+    sleep(ms) {
+      sleepLog.push(ms)
+    },
   }
 }
 

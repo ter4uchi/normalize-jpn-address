@@ -24,7 +24,7 @@ describe('環境とビルド', () => {
   test('ブラウザ/Node のグローバルが無いコンテキストで読み込める', () => {
     const env = createGasEnv()
     assert.equal(typeof env.NJA.normalize, 'function')
-    assert.equal(env.NJA.libraryVersion, '3.1.3')
+    assert.equal(env.NJA.libraryVersion, '3.2.0')
   })
 
   test('normalize() は同期で結果オブジェクトを返す（Promise ではない）', () => {
@@ -459,6 +459,30 @@ describe('I/O 層（UrlFetchApp + CacheService）', () => {
     const out = env.call(FN, [['岩手県盛岡市内丸10-1'], ['']])
     assert.match(out[0][0], /^#ERROR .*HTTP 503/)
     assert.equal(out[1][0], '')
+  })
+
+  test('5xx は待ってから 3 回まで試し直す（Utilities.sleep で待つ）', () => {
+    const log = []
+    const urlFetchApp = createUrlFetchApp({
+      log,
+      handler: () => ({ status: 503, headers: {}, body: Buffer.from('') }),
+    })
+    const env = createGasEnv({ cacheStore: new Map(), urlFetchApp })
+    assert.throws(() => env.NJA.normalize('岩手県盛岡市内丸10-1'), /HTTP 503/)
+    assert.equal(log.length, 3)
+    assert.deepEqual([...env.sleepLog], [100, 200])
+  })
+
+  test('404 は試し直さない', () => {
+    const log = []
+    const urlFetchApp = createUrlFetchApp({
+      log,
+      handler: () => ({ status: 404, headers: {}, body: Buffer.from('') }),
+    })
+    const env = createGasEnv({ cacheStore: new Map(), urlFetchApp })
+    assert.throws(() => env.NJA.normalize('岩手県盛岡市内丸10-1'), /HTTP 404/)
+    assert.equal(log.length, 1)
+    assert.equal(env.sleepLog.length, 0)
   })
 
   test('CacheService が使えなくても動く', () => {

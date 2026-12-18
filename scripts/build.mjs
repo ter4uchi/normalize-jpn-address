@@ -83,6 +83,26 @@ for (const [name, endpoint] of [
 // ---------------------------------------------------------------------------
 // 1. esbuild
 // ---------------------------------------------------------------------------
+/**
+ * ライブラリの再試行の待ち（cacheRegexes.ts の sleep。setTimeout を Promise で包んだもの）を
+ * Utilities.sleep に差し替える。Apps Script には setTimeout が無く、deasync で await を外すと
+ * 待たずに次の試行へ進むため。行が見つからなければビルドを止める（ライブラリの更新で形が変わったとき）。
+ */
+const GAS_SLEEP_FROM = 'const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))'
+const GAS_SLEEP_TO = 'const sleep = (ms: number) => { if (ms > 0) Utilities.sleep(ms) }'
+const gasSleepPlugin = {
+  name: 'gas-sleep',
+  setup(b) {
+    b.onLoad({ filter: /normalize-japanese-addresses[\\/]src[\\/]lib[\\/]cacheRegexes\.ts$/ }, (args) => {
+      const source = readFileSync(args.path, 'utf8')
+      if (!source.includes(GAS_SLEEP_FROM)) {
+        throw new Error(`${args.path}: 再試行の sleep の定義が見つかりません。scripts/build.mjs の gasSleepPlugin を見直してください`)
+      }
+      return { contents: source.replace(GAS_SLEEP_FROM, GAS_SLEEP_TO), loader: 'ts' }
+    })
+  },
+}
+
 const esbuildResult = await build({
   entryPoints: [rel('src/main-gas.ts')],
   bundle: true,
@@ -98,6 +118,9 @@ const esbuildResult = await build({
   treeShaking: true,
   legalComments: 'none',
   logLevel: 'warning',
+  // Apps Script に無い TextEncoder への参照を src/gas-shims.ts に置き換える
+  inject: [rel('src/gas-shims.ts')],
+  plugins: [gasSleepPlugin],
   define: {
     __NJA_LIB_VERSION__: JSON.stringify(libPkg.version),
     __NJA_ADDON_VERSION__: JSON.stringify(pkg.version),

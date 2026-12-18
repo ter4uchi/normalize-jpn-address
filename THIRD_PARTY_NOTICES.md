@@ -38,7 +38,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### @geolonia/japanese-numeral@1.1.0
+### @geolonia/japanese-numeral@1.1.1
 
 License: MIT  
 Homepage: git+https://github.com/geolonia/japanese-numeral.git
@@ -67,9 +67,10 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### @geolonia/normalize-japanese-addresses@3.1.3
+### @geolonia/normalize-japanese-addresses@3.2.0
 
 License: MIT  
+Homepage: git+https://github.com/geolonia/normalize-japanese-addresses.git
 
 ```
 Copyright 2020 Geolonia Inc.
@@ -81,7 +82,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### lru-cache@11.5.2
+### lru-cache@11.6.0
 
 License: BlueOak-1.0.0  
 Homepage: git+ssh://git@github.com/isaacs/node-lru-cache.git

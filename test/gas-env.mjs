@@ -141,6 +141,8 @@ export function createGasEnv({
   return {
     ctx,
     fetchLog: urlFetchLog,
+    /** Utilities.sleep に渡されたミリ秒（モックは待たない） */
+    sleepLog: services.Utilities._sleepLog,
     /** PropertiesService の中身（script / user / document の Map） */
     properties,
     /** SpreadsheetApp モックのシート状態（cells / rich / alerts / menuItems） */

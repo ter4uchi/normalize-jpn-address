@@ -77,3 +77,5 @@ npm run typecheck && npm test
 ```
 
 The version is pinned exactly and asserted in the tests (`libraryVersion`). `src/` imports the library's internal `src/config` and `src/normalize`; if `FetchLike` changes, typecheck catches it. If the library introduces non-`await` async constructs, tests fail and the deasync approach needs revisiting.
+
+Host APIs that Apps Script lacks are handled at build time, never by adding globals: `src/gas-shims.ts` is esbuild-`inject`ed (currently only `TextEncoder`, used by the 3.2.0 Range length check), and the library's retry `sleep` (a `setTimeout` Promise in `src/lib/cacheRegexes.ts`) is rewritten to `Utilities.sleep` by `gasSleepPlugin` in `scripts/build.mjs`, which fails the build if that line changes. Do not inject `setTimeout` globally: dependencies (lru-cache TTL timers, papaparse) also reference it and would run synchronously. `src/gas-fetch.ts` marks 4xx (except 408/425/429) as `retryable: false` so the library does not retry them.

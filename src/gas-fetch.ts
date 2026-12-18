@@ -97,7 +97,15 @@ function httpGet(url: string, range?: ByteRange): string {
     return Utilities.newBlob(slice).getDataAsString('UTF-8')
   }
   if (code < 200 || code >= 300) {
-    throw new Error(`住所データの取得に失敗しました (HTTP ${code}): ${url}`)
+    const error: Error & { retryable?: boolean } = new Error(
+      `住所データの取得に失敗しました (HTTP ${code}): ${url}`,
+    )
+    // ライブラリ（3.2.0〜）は retryable が false でない失敗を最大 3 回まで試し直す。
+    // 404 などのクライアントエラーは試し直しても変わらないので止める（ライブラリの判定にそろえる）
+    if (code < 500 && code !== 408 && code !== 425 && code !== 429) {
+      error.retryable = false
+    }
+    throw error
   }
   return response.getContentText('UTF-8')
 }

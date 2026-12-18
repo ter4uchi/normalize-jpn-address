@@ -4,7 +4,7 @@
 
 ## 現在地
 
-- コードは公開できる形まで書けている（ライセンス方式の作り直しを含む。テスト 38 本通過）。**今日の変更は未コミット**
+- コードは公開できる形まで書けている（ライセンス方式の作り直しを含む）。ライブラリは 3.2.0（再試行つき）
 - サイトは https://normalize-jpn-address.pizzabunlab.com/ で公開済み（Cloudflare Pages、カスタムドメイン接続済み、決済完了ページも配信中）
 - 住所データの配信（R2）、Stripe、Apps Script へのデプロイ、Google Cloud / OAuth、Marketplace は未着手
 
@@ -43,7 +43,7 @@
 
 ### 1. リポジトリの仕上げ
 
-- [ ] 今日の変更をコミットする
+- [x] 今日の変更をコミットする
 - [ ] `site.config.json` の `TODO_PUBLISHER_NAME`（運営者名。OAuth 同意画面のアプリ名・特商法表記と揃える）、`TODO_OWNER`（`repoUrl` / `contactUrl`）を埋める → `npm run deploy:site`
 - [ ] `LICENSE` の著作権者（`TODO_PUBLISHER_NAME`）を書く
 - [ ] `.license-secret` を作る（`node -e "console.log(require('crypto').randomBytes(32).toString('hex'))" > .license-secret`）。git 管理外。**紛失するとキーを再発行できない**のでバックアップする
